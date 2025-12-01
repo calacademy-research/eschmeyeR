@@ -8,6 +8,14 @@
 \description{
 This package contains functions to search Eschmeyer's Catalog of Fishes using its public web interface and parses the records in a tabular format.
 }
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/pedrosenna/eschmeyeR}
+  \item Report bugs at \url{https://github.com/pedrosenna/eschmeyeR/issues}
+}
+
+}
 \author{
 \strong{Maintainer}: Pedro Bittencourt \email{pedro.sennabittencourt@gmail.com} (\href{https://orcid.org/0000-0002-4074-3541}{ORCID}) [copyright holder]
 

@@ -7,7 +7,9 @@
 
 <!-- badges: end -->
 
-The goal of eschmeyeR is to …
+This package contains functions to search Eschmeyer’s Catalog of Fishes
+using its public web interface and parses the records in a tabular
+format.
 
 ## Installation
 
