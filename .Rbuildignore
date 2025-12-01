@@ -1,6 +1,8 @@
 ^eschmeyeR\.Rproj$
 ^\.Rproj\.user$
-^R/setup\.R$
 ^README\.Rmd$
 ^R/imports\.R$
 ^LICENSE\.md$
+^scripts/setup\.R$
+^scripts/imports\.R$
+^cran-comments\.md$

@@ -1,8 +1,8 @@
 .Rproj.user
-R/setup.R
-R/imports.R
 .Rhistory
 .Rdata
 .httr-oauth
 .DS_Store
 .quarto
+scripts/setup.R
+scripts/imports.R
