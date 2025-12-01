@@ -44,7 +44,7 @@ check_status <- function(query){
 
   } else {
 
-    status <- dplyr::pull(records, taxonomicStatus)[grepl(query, dplyr::pull(records, species), ignore.case = TRUE)]
+    status <- dplyr::pull(records, "taxonomicStatus")[grepl(query, dplyr::pull(records, "species"), ignore.case = TRUE)]
 
     }
 

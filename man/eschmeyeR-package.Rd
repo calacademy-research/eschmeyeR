@@ -4,12 +4,12 @@
 \name{eschmeyeR-package}
 \alias{eschmeyeR}
 \alias{eschmeyeR-package}
-\title{eschmeyeR: What the Package Does (One Line, Title Case)}
+\title{eschmeyeR: An R Interface for Eschmeyer's Catalog of Fishes}
 \description{
-What the package does (one paragraph).
+This package contains functions to search Eschmeyer's Catalog of Fishes using its public web interface and parses the records in a tabular format.
 }
 \author{
-\strong{Maintainer}: First Last \email{first.last@example.com}
+\strong{Maintainer}: Pedro Bittencourt \email{pedro.sennabittencourt@gmail.com} (\href{https://orcid.org/0000-0002-4074-3541}{ORCID}) [copyright holder]
 
 }
 \keyword{internal}

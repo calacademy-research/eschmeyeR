@@ -1,5 +1,5 @@
 Package: eschmeyeR
-Title: An R Interface for Eschmeyer's Catalog of Fishes.
+Title: An R Interface for Eschmeyer's Catalog of Fishes
 Version: 0.0.0.9000
 Authors@R: c(
     person("Pedro", "Bittencourt", , "pedro.sennabittencourt@gmail.com", role = c("aut", "cre", "cph"),

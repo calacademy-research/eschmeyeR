@@ -1,3 +1,3 @@
-# eschmeyeR (v.0.0.0.9000)
+# eschmeyeR 0.0.0.9000
 
-* Initial CRAN submission.
+* Added basic functionality for searching Eschmeyer's Catalog of Fishes
