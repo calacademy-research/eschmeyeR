@@ -1,54 +1,124 @@
 ---
-output: github_document
+  output: github_document
 ---
-
-<!-- README.md is generated from README.Rmd. Please edit that file -->
-
+  
+  <!-- README.md is generated from README.Rmd. Please edit that file -->
+  
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
+  echo = TRUE,
   collapse = TRUE,
   comment = "#>",
   fig.path = "man/figures/README-",
   out.width = "100%"
 )
+options(tibble.print_min = 5, tibble.print_max = 5)
+
+library(eschmeyeR)
+
 ```
 
-# eschmeyeR
+## `eschmeyeR`: An R Interface for Eschmeyer's Catalog of Fishes.
 
 <!-- badges: start -->
-<!-- badges: end -->
-
-The goal of eschmeyeR is to ...
+  <!-- badges: end -->
+  
+This package contains functions to search Eschmeyer's Catalog of Fishes using its 
+public web interface and parses the records in a tabular format.
 
 ## Installation
 
-You can install the development version of eschmeyeR like so:
-
-``` r
-# FILL THIS IN! HOW CAN PEOPLE INSTALL YOUR DEV PACKAGE?
+You can install the development version of eschmeyeR from [GitHub](https://github.com/) with:
+  
+```{r eval= FALSE}
+# install.packages("pak")
+pak::pak("pedrosenna/eschmeyeR")
 ```
 
-## Example
+## Examples
 
-This is a basic example which shows you how to solve a common problem:
+### `species`: Search for species records matching the query term:
 
-```{r example}
-library(eschmeyeR)
-## basic example code
+```{r}
+search_cas("astyanax lacustris", "species")
+
 ```
 
-What is special about using `README.Rmd` instead of just `README.md`? You can include R chunks like so:
+### `species_genus`: Retrieve all species belonging to a genus:
 
-```{r cars}
-summary(cars)
+```{r}
+search_cas("astyanax", "species_genus")
 ```
 
-You'll still need to render `README.Rmd` regularly, to keep `README.md` up-to-date. `devtools::build_readme()` is handy for this.
+### `species_family`: Retrieve all species belonging to a family:
 
-You can also embed plots, for example:
-
-```{r pressure, echo = FALSE}
-plot(pressure)
+```{r}
+search_cas("characidae", "species_family")
 ```
 
-In that case, don't forget to commit and push the resulting figure files, so they display on GitHub and CRAN.
+### `genera_family`: Retrieve all genera belonging to a family:
+```{r}
+search_cas("characidae", "genera_family")
+```
+
+### `check_status`: Check a Taxonomic Status of a Query name
+
+```{r}
+check_status("astyanax lacustris")
+
+check_status("salmo trutta")
+
+```
+
+### Summary Statistics
+
+Using `eschmeyeR` we can also generate the accumulation curve of the valid genera 
+of Characidade *sensu lato* of [Melo *et al.* 2024](https://doi.org/10.1093/zoolinnean/zlae101):
+  
+```{r message= FALSE, dpi= 300}
+
+library(tidyverse)
+
+# characidae sensu lato
+chara_sl <- c("Acestrorhamphidae", "Characidae", "Spintherobolidae", "Stevardiidae")
+
+# search for genera in each family
+genus_records <- purrr::map(chara_sl, search_cas, "genera_family") |>
+  purrr::list_rbind()
+
+# counts the number of genera described per year
+genus_counts <- genus_records |>
+  dplyr::filter(taxonomicStatus == "Valid") |>
+  dplyr::group_by(namePublishedInYear) |>
+  dplyr::tally() |>
+  dplyr::mutate(counts= cumsum(n),
+                namePublishedInYear= as.numeric(namePublishedInYear))
+
+# plot
+ggplot(genus_counts, aes(x= namePublishedInYear, y= counts))+
+  geom_path(linewidth= 1, colour= "grey30")+
+  geom_vline(xintercept = c(1900, 1955), linetype= "dashed")+
+  scale_x_continuous(limits= c(1770, 2025), n.breaks = 20, expand = c(0,0))+
+  scale_y_continuous(limits= c(0, 150), n.breaks = 20)+
+  labs(title = "Descriptions of Genera-Characidae Sensu Lato",
+       x= "Year of Description",
+       y = "Valid Genera")+
+  theme(axis.text.x = element_text(angle = 45, hjust = 1, size= 10),
+        axis.text.y = element_text(size= 10),
+        axis.ticks = element_blank(),
+        axis.title = element_text(size= 12),
+        panel.background = element_blank(),
+        panel.grid.major = element_line(colour= "grey80"),
+        panel.border = element_rect(colour = "grey80"))
+
+```
+
+## Current contributors
+
+* [Pedro S. Bittencourt](https://github.com/pedrosenna)
+
+## Meta
+
+* Please [report here any issues or bugs or suggestions](https://github.com/pedrosenna/eschmeyeR/issues).
+* License: MIT.
+* Get citation information for `eschmeyeR` in R by running `citation(package='eschmeyeR')`.

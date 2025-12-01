@@ -3,3 +3,4 @@
 ^R/setup\.R$
 ^README\.Rmd$
 ^R/imports\.R$
+^LICENSE\.md$

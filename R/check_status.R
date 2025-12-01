@@ -21,7 +21,6 @@
 #' @examples
 #' check_status("Astyanax bimaculatus")
 #'
-#' @seealso [search_cas()]
 #'
 #' @export
 check_status <- function(query){
@@ -31,10 +30,10 @@ check_status <- function(query){
 
   records <- records |>
     dplyr::mutate(species= dplyr::case_when(
-      !is.na(subgenus) ~ stringr::str_c(genus, subgenus, specificEpithet, sep = " "),
-      !is.na(infraspecificEpithet) ~ stringr::str_c(genus, specificEpithet, infraspecificEpithet, sep= " "),
-      !is.na(subgenus) & !is.na(infraspecificEpithet) ~ stringr::str_c(genus, subgenus, specificEpithet, infraspecificEpithet, sep= " "),
-      .default= stringr::str_c(genus, specificEpithet, sep= " ")))
+      !is.na(.data$subgenus) ~ stringr::str_c(.data$genus, .data$subgenus, .data$specificEpithet, sep = " "),
+      !is.na(.data$infraspecificEpithet) ~ stringr::str_c(.data$genus, .data$specificEpithet, .data$infraspecificEpithet, sep= " "),
+      !is.na(.data$subgenus) & !is.na(.data$infraspecificEpithet) ~ stringr::str_c(.data$genus, .data$subgenus, .data$specificEpithet, .data$infraspecificEpithet, sep= " "),
+      .default= stringr::str_c(.data$genus, .data$specificEpithet, sep= " ")))
 
   # check if query is a valid name
   check_status <- grepl(query, unique(records$scientificName), ignore.case = TRUE)
@@ -52,3 +51,4 @@ check_status <- function(query){
   return(status)
 
 }
+

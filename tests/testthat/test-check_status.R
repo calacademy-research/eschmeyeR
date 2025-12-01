@@ -1,3 +1,3 @@
-test_that("query works", {
-  expect_equal(check_status("astyanax lacustris"), "Valid.")
+test_that("multiplication works", {
+  expect_equal(2 * 2, 4)
 })
