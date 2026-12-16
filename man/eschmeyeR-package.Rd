@@ -6,7 +6,7 @@
 \alias{eschmeyeR-package}
 \title{eschmeyeR: An R Interface for Eschmeyer's Catalog of Fishes}
 \description{
-This package contains functions to search Eschmeyer's Catalog of Fishes using its public web interface and parses the records in a tabular format.
+This package contains functions to search Eschmeyer's Catalog of Fishes through the ECoF Data API of the California Academy of Sciences and returns the records in a tabular format. An API key is required.
 }
 \seealso{
 Useful links:
@@ -18,6 +18,11 @@ Useful links:
 }
 \author{
 \strong{Maintainer}: Pedro Bittencourt \email{pedro.sennabittencourt@gmail.com} (\href{https://orcid.org/0000-0002-4074-3541}{ORCID}) [copyright holder]
+
+Authors:
+\itemize{
+  \item Pedro Bittencourt \email{pedro.sennabittencourt@gmail.com} (\href{https://orcid.org/0000-0002-4074-3541}{ORCID}) [copyright holder]
+}
 
 }
 \keyword{internal}

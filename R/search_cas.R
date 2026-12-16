@@ -2,8 +2,8 @@
 #'
 #' @description
 #' `search_cas()` searches Eschmeyer's Catalog of Fishes for a user-supplied
-#' query and returns all matching records. The function retrives data directly from
-#' the Catalog's web inferface.
+#' query and returns all matching records. The function reads the Catalog through
+#' the ECoF Data API of the California Academy of Sciences.
 #'
 #' @param query character. A search term to be passed to Eschmeyer's Catalog of Fishes.
 #' @param type character. Specifies which section of the Catalog to query. Available options are:
@@ -18,72 +18,79 @@
 #' A [tbl_df][tibble::tbl_df] containing the results returned from the Catalog.
 #'
 #' @details
-#' This function queries Eschmeyer's Catalog of Fishes using its public web
-#' interface and parses the resulting HTML with [rvest][rvest::read_html].
-#' An active internet connection is required for the function to work properly.
+#' This function queries Eschmeyer's Catalog of Fishes through the ECoF Data API
+#' (<https://collections.calacademy.org/ecof/data/docs>). An internet connection and
+#' an API key are required. Request a key at <https://collections.calacademy.org/ecof/data/>
+#' and set it in the environment variable `ECOF_API_KEY`, e.g.
+#' `Sys.setenv(ECOF_API_KEY = "ecof_...")`. The environment variable `ECOF_API_URL`
+#' changes the address of the API.
 #'
-#' @examples
+#' `"species"` calls `/v1/species?genus=&species=`, `"species_genus"` calls
+#' `/v1/species?genus=`, `"species_family"` calls `/v1/species?family=` and
+#' `"genera_family"` calls `/v1/genera?family=`. A list of more than 500 names is
+#' read in several requests. Each name returned counts once a day towards the
+#' record limit of the key.
+#'
+#' The columns are those of the versions that read the Catalog's web pages. `record`
+#' holds the epithet, genus, author and year of the original description; it no longer
+#' holds the page number.
+#'
+#' @examplesIf nzchar(Sys.getenv("ECOF_API_KEY"))
 #' # Search for a species by name
 #' result <- search_cas(query= "astyanax lacustris", type= "species")
 #' print(result)
 #'
 #' @references
-#' Fricke, R., Eschmeyer, W. N. & Van der Laan, R. (eds) 2025.
+#' Fricke, R., Eschmeyer, W. N. & Van der Laan, R. (eds) 2026.
 #' ESCHMEYER'S CATALOG OF FISHES: GENERA, SPECIES, REFERENCES.
 #' (http://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatmain.asp).
-#' Electronic version accessed 29 Nov 2025.
+#' Electronic version accessed 16 Dec 2026.
 #'
 #' @export
 search_cas <- function(query, type){
 
-  # create url
-  url <- query_cas(query, type)
+  type <- match.arg(type, c("genera_family","species_family","species_genus", "species"))
 
-  # search for query
-  search_res <- rvest::read_html(url)
+  query <- stringr::str_squish(query)
 
-  # extract records
-  records <- search_res |>
-    rvest::html_elements(css= "p.result") |>
-    rvest::html_text()
+  # request the records
+  records <- switch(type,
+                    `genera_family` = ecof_get_all("genera", list(family = query)),
+                    `species_family` = ecof_get_all("species", list(family = query)),
+                    `species_genus` = ecof_get_all("species", list(genus = query)),
+                    `species` = {
 
-  # parse records by its type
-  if(type == "genera_family") {
+                      words <- stringr::str_split(query, pattern = " ", simplify = TRUE)
 
-    results <- if(length(records) == 1){
+                      if(ncol(words) < 2){
 
-      parse_genera(records)
+                        cli::cli_abort("A species query needs a genus and a species name, e.g. {.val astyanax lacustris}.")
 
-    } else if(length(records) > 1) {
+                      }
 
-      purrr::map(records, parse_genera) |>
-        purrr::list_rbind()
+                      ecof_get_all("species", list(genus = words[1], species = words[2]))
 
-    } else {
+                    })
 
-      cli::cli_abort("No matches found!")
+  if(length(records) == 0){
 
-    }
+    cli::cli_abort("No matches found!")
 
-  } else{
+  }
 
-    results <- if(length(records) == 1){
+  # one row per record, by its type
+  results <- if(type == "genera_family") {
 
-      parse_species(records)
+    purrr::map(records, genus_row) |>
+      purrr::list_rbind()
 
-    } else if(length(records) > 1) {
+  } else {
 
-      purrr::map(records, parse_species) |>
-        purrr::list_rbind()
+    purrr::map(records, species_row) |>
+      purrr::list_rbind()
 
-    } else {
-
-      cli::cli_abort("No matches found!")
-
-    }
   }
 
   return(results)
 
 }
-

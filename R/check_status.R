@@ -5,7 +5,8 @@
 #' matching a given query term and returns the taxonomic status (e.g., *Valid*,
 #' *Synonym*, *Uncertain*) associated with that name.
 #'
-#' @param query character. A taxon name or string used to search Eschmeyer's Catalog of Fishes.
+#' @param query character. A species name (genus and species) used to search Eschmeyer's Catalog of Fishes
+#' through the ECoF Data API. An API key is required; see [search_cas()].
 #'
 #' @details
 #' If an exact match to a scientific name is found, the function returns `"Valid"`.
@@ -18,7 +19,7 @@
 #' (e.g., `"Valid"`, `"Synonym"`, `"Uncertain"`). If no matches are found,
 #' an empty character vector may be returned.
 #'
-#' @examples
+#' @examplesIf nzchar(Sys.getenv("ECOF_API_KEY"))
 #' check_status("Astyanax bimaculatus")
 #'
 #'

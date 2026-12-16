@@ -7,7 +7,8 @@
 check_status(query)
 }
 \arguments{
-\item{query}{character. A taxon name or string used to search Eschmeyer's Catalog of Fishes.}
+\item{query}{character. A species name (genus and species) used to search Eschmeyer's Catalog of Fishes
+through the ECoF Data API. An API key is required; see \code{\link[=search_cas]{search_cas()}}.}
 }
 \value{
 A character vector indicating the taxonomic status of the query
@@ -26,7 +27,8 @@ The function is case-insensitive and returns the status as a character
 vector. If multiple matches occur, multiple statuses may be returned.
 }
 \examples{
+\dontshow{if (nzchar(Sys.getenv("ECOF_API_KEY"))) withAutoprint(\{ # examplesIf}
 check_status("Astyanax bimaculatus")
 
-
+\dontshow{\}) # examplesIf}
 }

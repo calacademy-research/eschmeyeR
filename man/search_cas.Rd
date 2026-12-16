@@ -18,27 +18,41 @@ search_cas(query, type)
 }}
 }
 \value{
-A \link[tibble:tbl_df-class]{tbl_df} containing the results returned from the Catalog.
+A \link[tibble:tbl_df]{tbl_df} containing the results returned from the Catalog.
 }
 \description{
 \code{search_cas()} searches Eschmeyer's Catalog of Fishes for a user-supplied
-query and returns all matching records. The function retrives data directly from
-the Catalog's web inferface.
+query and returns all matching records. The function reads the Catalog through
+the ECoF Data API of the California Academy of Sciences.
 }
 \details{
-This function queries Eschmeyer's Catalog of Fishes using its public web
-interface and parses the resulting HTML with \link[rvest:read_html]{rvest}.
-An active internet connection is required for the function to work properly.
+This function queries Eschmeyer's Catalog of Fishes through the ECoF Data API
+(\url{https://collections.calacademy.org/ecof/data/docs}). An internet connection and
+an API key are required. Request a key at \url{https://collections.calacademy.org/ecof/data/}
+and set it in the environment variable \code{ECOF_API_KEY}, e.g.
+\code{Sys.setenv(ECOF_API_KEY = "ecof_...")}. The environment variable \code{ECOF_API_URL}
+changes the address of the API.
+
+\code{"species"} calls \verb{/v1/species?genus=&species=}, \code{"species_genus"} calls
+\verb{/v1/species?genus=}, \code{"species_family"} calls \verb{/v1/species?family=} and
+\code{"genera_family"} calls \verb{/v1/genera?family=}. A list of more than 500 names is
+read in several requests. Each name returned counts once a day towards the
+record limit of the key.
+
+The columns are those of the versions that read the Catalog's web pages. \code{record}
+holds the epithet, genus, author and year of the original description; it no longer
+holds the page number.
 }
 \examples{
+\dontshow{if (nzchar(Sys.getenv("ECOF_API_KEY"))) withAutoprint(\{ # examplesIf}
 # Search for a species by name
 result <- search_cas(query= "astyanax lacustris", type= "species")
 print(result)
-
+\dontshow{\}) # examplesIf}
 }
 \references{
-Fricke, R., Eschmeyer, W. N. & Van der Laan, R. (eds) 2025.
+Fricke, R., Eschmeyer, W. N. & Van der Laan, R. (eds) 2026.
 ESCHMEYER'S CATALOG OF FISHES: GENERA, SPECIES, REFERENCES.
 (http://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatmain.asp).
-Electronic version accessed 29 Nov 2025.
+Electronic version accessed 16 Dec 2026.
 }

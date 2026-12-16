@@ -1,0 +1,35 @@
+{
+    "data_version": "2026-12-16T01:00:59",
+    "catalog_edition": "2026-12-15",
+    "catalog_edition_text": "15 Dec. 2026",
+    "citation": "Fricke, R., Eschmeyer, W. N. & Van der Laan, R. (eds). Eschmeyer's Catalog of Fishes: Genera, Species, References. California Academy of Sciences, San Francisco.",
+    "total": 1,
+    "page": 1,
+    "per_page": 500,
+    "results": [
+        {
+            "id": 28377,
+            "name": "Tetragonopterus lacustris",
+            "epithet": "lacustris",
+            "described_in": "Tetragonopterus",
+            "infrasubspecific_rank": null,
+            "author": "L\u00fctken [C. F.]",
+            "year": "1875",
+            "available": true,
+            "status": "Valid",
+            "status_detail": null,
+            "is_valid": true,
+            "current_name": "Astyanax lacustris",
+            "current_author": "(L\u00fctken 1875)",
+            "current_status_text": "Valid as *Astyanax lacustris* (L\u00fctken 1875).",
+            "family": "Acestrorhamphidae",
+            "subfamily": "Acestrorhamphinae",
+            "habitat": {
+                "marine": false,
+                "brackish": false,
+                "freshwater": true
+            },
+            "reference_id": 2856
+        }
+    ]
+}

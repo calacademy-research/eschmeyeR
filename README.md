@@ -7,9 +7,9 @@
 
 <!-- badges: end -->
 
-This package contains functions to search Eschmeyer’s Catalog of Fishes
-using its public web interface and parses the records in a tabular
-format.
+This package contains functions to search Eschmeyer's Catalog of Fishes through the
+ECoF Data API of the California Academy of Sciences and returns the records in a tabular format.
+An API key is required (see Access).
 
 ## Installation
 
@@ -20,6 +20,31 @@ You can install the development version of eschmeyeR from
 # install.packages("pak")
 pak::pak("pedrosenna/eschmeyeR")
 ```
+
+## Access
+
+`eschmeyeR` reads the Catalog through the ECoF Data API of the California Academy of Sciences
+(<https://collections.calacademy.org/ecof/data/docs>). The Catalog's web pages are no longer read.
+
+1. Request a key at <https://collections.calacademy.org/ecof/data/>. A code is emailed to you; enter it on
+   the page that follows the form. A key is valid for one year and is renewed with a code sent by email.
+2. Set the key in the environment variable `ECOF_API_KEY`, for example in `~/.Renviron`, or for one session:
+
+```r
+Sys.setenv(ECOF_API_KEY = "ecof_...")
+```
+
+| Access level | Requests per minute | Requests per day | Records in any 30 days | Issued |
+|---|---|---|---|---|
+| Researcher | 60 | 1,000 | 5,000 | When you confirm your email address |
+| Project | 120 | 20,000 | 100,000 | After review by Academy staff |
+
+A record is one name. It counts once a day, however many times it is returned that day. `search_cas()` with
+`"species"` uses one request and as many records as the Catalog has names for the query (1 for
+*Astyanax lacustris*, 55 for *Salmo trutta*). `"species_genus"`, `"species_family"` and `"genera_family"` use
+one request for every 500 names. `check_status()` makes one `"species"` search. When the limit of requests
+per minute is reached the functions wait for the next minute; a daily or 30-day limit stops the function
+with the message of the API.
 
 ## Examples
 

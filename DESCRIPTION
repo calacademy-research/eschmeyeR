@@ -1,27 +1,28 @@
 Package: eschmeyeR
 Title: An R Interface for Eschmeyer's Catalog of Fishes
-Version: 0.0.0.9000
+Version: 0.0.0.9001
 Authors@R: c(
     person("Pedro", "Bittencourt", , "pedro.sennabittencourt@gmail.com", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0002-4074-3541"))
   )
-Description: This package contains functions to search Eschmeyer's Catalog of Fishes using its public web interface and parses the records in a tabular format.
+Description: This package contains functions to search Eschmeyer's Catalog of Fishes through the ECoF Data API of the California Academy of Sciences and returns the records in a tabular format. An API key is required.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.2
 Depends: R (>= 4.1.0)
 Imports: 
     cli,
     dplyr,
-    glue,
+    httr,
+    jsonlite,
     purrr,
     rlang,
-    rvest,
     stringr,
     tibble
 Suggests: 
-    testthat (>= 3.0.0)
+    testthat (>= 3.0.0),
+    withr
 Config/testthat/edition: 3
 URL: https://github.com/pedrosenna/eschmeyeR
 BugReports: https://github.com/pedrosenna/eschmeyeR/issues
+Config/roxygen2/version: 8.1.0
